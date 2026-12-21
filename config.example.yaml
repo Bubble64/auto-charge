@@ -1,0 +1,51 @@
+# Copy this file to config.yaml and fill it in.
+# Secrets can instead be given as environment variables:
+#   FUSIONSOLAR_USERNAME, FUSIONSOLAR_SYSTEM_CODE, VW_USERNAME, VW_PASSWORD, VW_SPIN
+
+fusionsolar:
+  # The host you see when you log in at FusionSolar in a browser, e.g.
+  # https://eu5.fusionsolar.huawei.com or https://intl.fusionsolar.huawei.com
+  base_url: https://eu5.fusionsolar.huawei.com
+  # Northbound API account (not your normal app login), see README.
+  username: your-api-user
+  system_code: your-api-password
+  # Optional: only needed if the account has more than one plant.
+  # station_code: NE=12345678
+  # Also read the inverter output so the log shows PV and house load.
+  # Costs a second API call per poll, so it can hit Huawei's rate limit.
+  read_pv: false
+
+volkswagen:
+  # Your Volkswagen ID (the login of the Volkswagen app).
+  username: you@example.com
+  password: your-vw-password
+  # Optional: only needed with more than one car in the account.
+  # vin: WVWZZZ...
+  # Optional: S-PIN, only if your car asks for it for charging commands.
+  # spin: "1234"
+  tokenstore_file: vw_tokenstore.json
+
+charging:
+  # Start charging once at least this much power has been going into the grid
+  # for start_delay_minutes. The car can't charge with less than about 1400 W
+  # (6 A on one phase; about 4100 W if it charges on three phases), so a lower
+  # value means part of the charge comes from the grid. Set 0 to start on any
+  # feed-in at all.
+  start_surplus_w: 1400
+  start_delay_minutes: 5
+  # Stop once the house draws more than this from the grid for
+  # stop_delay_minutes (clouds, cooking, sunset...).
+  stop_import_w: 500
+  stop_delay_minutes: 10
+  # Don't send another command until the car has had time to react.
+  command_cooldown_minutes: 5
+  # Don't start above this battery level (%). Leave empty to use the car's own limit.
+  max_soc:
+  # Only stop sessions this app started, so a charge you start by hand is left alone.
+  only_stop_own_sessions: true
+
+# FusionSolar live data refreshes every 5 minutes; polling faster gains nothing.
+poll_interval_minutes: 5
+# Log what would happen but never start or stop charging.
+dry_run: false
+log_level: INFO
