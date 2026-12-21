@@ -1,0 +1,8 @@
+services:
+  auto-charge:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+    # environment:
+    #   - TZ=Europe/Berlin   # so log times are in your time zone

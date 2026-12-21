@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-charge"
+version = "0.1.0"
+description = "Charge a Volkswagen EV automatically from solar surplus measured by Huawei FusionSolar"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "PyYAML>=6.0",
+    "carconnectivity>=0.11",
+    "carconnectivity-connector-volkswagen>=0.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+auto-charge = "auto_charge.__main__:main"
+
+[tool.setuptools]
+packages = ["auto_charge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,16 @@
+# systemd unit for running auto-charge on a Raspberry Pi or any Linux box.
+# Install: see README ("Run on a Raspberry Pi").
+[Unit]
+Description=Charge the car from solar surplus
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/auto-charge
+ExecStart=/home/pi/auto-charge/.venv/bin/auto-charge run --config /home/pi/auto-charge/config.yaml
+Restart=always
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
